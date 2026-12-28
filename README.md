@@ -1,22 +1,38 @@
+<div align="center">
+
+<img src="assets/icon-192.png" width="96" alt="Logo de Redless">
+
 # Redless
 
-*Redless* = « sans rouge » en anglais.
+**Touche le vert, jamais le rouge. Et la musique accélère sans arrêt.**
 
-Jeu mobile en portrait, jouable à un doigt, avec une interface de cockpit holographique. Touche les cases vertes, jamais les rouges. Les cases tombent sur les temps de la musique, et la musique accélère sans arrêt.
+[Jouer ou installer](https://redless.taild80a87.ts.net/) · [Règles](#les-règles) · [Modes](#les-modes)
 
-HTML/CSS/JS sans dépendance, emballé en application Android (APK pour installer directement, AAB pour le Play Store).
+</div>
 
-## Jouer
+<p align="center">
+<img src="store/screenshots/1-menu.png" width="19%" alt="Menu">
+<img src="store/screenshots/2-partie.png" width="19%" alt="Partie en cours">
+<img src="store/screenshots/3-expansion.png" width="19%" alt="Mode Expansion">
+<img src="store/screenshots/4-miroir.png" width="19%" alt="Mode Miroir">
+<img src="store/screenshots/5-fin.png" width="19%" alt="Écran de fin">
+</p>
 
-- **Android** : installer `[dist/redless.apk](https://redless.taild80a87.ts.net/redless.apk)` (ou l'artefact du workflow « APK » dans l'onglet Actions).
-- **iPhone / iPad** : ouvrir le site (déployé sur Vercel) dans **Safari**, puis **Partager → Sur l'écran d'accueil**. Redless s'installe comme une appli : plein écran, icône, fonctionne hors ligne (`sw.js`), le son joue même en mode silencieux (iOS 16.4+). Seule limite : Safari ne donne pas accès au vibreur.
-- **Navigateur** : `python3 -m [http.server 8000](https://redless.taild80a87.ts.net/redless.apk)` puis http://localhost:8000. Sur Android, Chrome propose aussi « Installer ».
+Redless (« sans rouge » en anglais) est un jeu de rythme en portrait, jouable à un doigt. Les cases tombent sur les temps de la musique.
 
-## Serveur
+- **10 modes** de jeu et **5 difficultés**
+- **200 niveaux** en 20 mondes, avec 3 quêtes chacun
+- **21 musiques**, des thèmes et des effets à débloquer en jouant
+- **Classement mondial** par saison, Défi du jour et Duel par code
+- **Mode daltonien**, calibrage du son, tutoriel interactif
 
-Le site, le jeu et le classement en ligne sont servis par un Raspberry Pi (`pi/serveur.mjs`) : installation et réglages dans [`pi/README.md`](pi/README.md).
+## Installer
 
-## Règles
+- **Android** : ouvre [le site de Redless](https://redless.taild80a87.ts.net/) et télécharge l'APK.
+- **iPhone et iPad** : ouvre le site dans Safari, puis **Partager → Sur l'écran d'accueil**. Le jeu marche hors ligne ; seules les vibrations manquent.
+- **Navigateur** : joue directement sur le site.
+
+## Les règles
 
 - **Vert** (rond) : à toucher. **Doré** (étoile) : +5 crédits. **Rouge** (croix) : défaite.
 - **Fintes** (score double) : vert → rouge (touche vite), rouge → vert (attends), clignotante (vise le vert).
@@ -25,7 +41,7 @@ Le site, le jeu et le classement en ligne sont servis par un Raspberry Pi (`pi/s
 - **Combo** : x2 à 10, x3 à 25, x4 à 50 (jauge Bouclier).
 - **Tempo** : départ lent (60 BPM en Classique Normal ; Facile −12, Difficile +12, Hardcore +24, Impossible +40), puis croissance **exponentielle sans plafond** : le tempo double toutes les 2 min 30 en Normal (÷0,7 en Facile, ÷1,7 en Impossible ; 45 s en Chrono), et chaque palier ajoute +3 %. La musique est l'horloge et suit jusqu'à 2× sa vitesse (hauteur conservée) ; au-delà, elle reste à 2× et les cases tombent aussi entre les temps (croches, doubles croches…), donc la cadence continue de monter.
 
-## Modes
+## Les modes
 
 | Mode | Vies | Départ | Particularité |
 |---|---|---|---|
@@ -40,26 +56,46 @@ Le site, le jeu et le classement en ligne sont servis par un Raspberry Pi (`pi/s
 | Défi du jour | 3 | 60 BPM | même suite de cases pour tous, un essai officiel par jour |
 | Duel | 3 | 60 BPM | un code de 5 caractères = la même partie pour les deux joueurs |
 
-## Niveaux (campagne)
+## En savoir plus
+
+<details>
+<summary><b>Niveaux et difficulté</b></summary>
 
 **200 niveaux** en 20 mondes de 10 (`js/levels.js`), chacun avec **son propre thème de couleurs**, un mode, une difficulté qui monte, et **3 quêtes** : la première (score) réussit le niveau et ouvre le suivant, les deux autres sont des bonus. Chaque quête rapporte des crédits la première fois ; les 3 quêtes débloquent le thème du niveau dans la boutique (onglet Niveaux).
 
-## Musiques
-
-4 musiques d'origine (« Sync or Die », « Synthé », « Every Scar A Shield », « The Velvet Hour ») et **17 musiques libres CC0** d'OpenGameArt, à acheter dans la boutique (onglet Musique). Auteurs et sources : [`audio/CREDITS.md`](audio/CREDITS.md). La musique choisie joue partout (menus et parties) ; dans les Réglages, une liste déroulante.
-
-## Difficulté
-
 Dans **Modes de jeu** : Facile, Normal, Difficile, Hardcore, Impossible (tempo, fintes, durée des cases, vies, crédits ×0,5 à ×3). Facile n'est pas classé au mondial ; le Défi du jour et le Duel restent en Normal.
 
-## Progression
+</details>
+
+<details>
+<summary><b>Progression et boutique</b></summary>
 
 - **Crédits** = score ÷ 5 + bonus. Boutique : 6 thèmes, 5 effets, 5 formes, à essayer avant d'acheter.
 - **Missions** : 3 par jour (tirées d'une liste de 14), crédits à la clé.
 - **Rangs** selon les points de carrière (somme des scores) : Recrue, Cadet, Pilote, Vétéran, Élite, Spectre, Légende.
 - **Partage** du score en image (1080×1350). Le classement est uniquement mondial (voir plus bas).
 
-## Classement mondial et événement
+</details>
+
+<details>
+<summary><b>Musiques</b></summary>
+
+4 musiques d'origine (« Sync or Die », « Synthé », « Every Scar A Shield », « The Velvet Hour ») et **17 musiques libres CC0** d'OpenGameArt, à acheter dans la boutique (onglet Musique). Auteurs et sources : [`audio/CREDITS.md`](audio/CREDITS.md). La musique choisie joue partout (menus et parties) ; dans les Réglages, une liste déroulante.
+
+</details>
+
+<details>
+<summary><b>Confort de jeu</b></summary>
+
+- **Tutoriel** interactif en 8 étapes au premier lancement (revoir dans Réglages).
+- **Calibrage** du décalage audio : on tape sur 16 temps, le jeu mesure le retard du son et le compense.
+- **Écran de fin** qui explique la défaite (finte, piège, mauvaise cible…).
+- Volumes séparés, vibrations désactivables, **mode daltonien renforcé** (motifs sur les cases), choix de la piste (« Sync or Die » ou Synthé).
+
+</details>
+
+<details>
+<summary><b>Comptes, classement et événement</b></summary>
 
 Via Supabase (offre gratuite) : un pseudo, un identifiant anonyme par téléphone, des scores contrôlés côté serveur. En option, le joueur **protège son compte** avec son e-mail (code reçu par e-mail, sans mot de passe) : sa progression est sauvegardée en ligne et il la retrouve sur un autre téléphone.
 L'**événement** démarre **7 jours après le 30e joueur**, puis le classement **repart de zéro chaque mois** (saison 1, 2, 3…). Le classement est général : une ligne par joueur, avec le total de ses meilleurs scores de la saison dans tous les modes ; toucher un joueur ouvre son profil (ses scores mode par mode). Sans pseudo, le jeu en donne un automatiquement (« Pilote-1234 »), modifiable dans Réglages. Avant l'événement : pré-saison.
@@ -77,18 +113,21 @@ Le pseudo est vérifié dès la création du compte (fonction `name_available` :
 **Tests** : `node tests/login.test.mjs`, `node tests/chaos.test.mjs` et `node tests/tempo.test.mjs` (Chromium + Playwright, Supabase simulé) ; lancés par GitHub Actions à chaque push.
 Mise en place : **[`supabase/README.md`](supabase/README.md)** (SQL à coller : `supabase/schema.sql`, puis URL et clé publique dans `js/online-config.js`).
 
-## Mises à jour
+</details>
 
-À chaque déploiement, le site publie `version.json` (tiré de `VERSION` dans `js/game.js`). Si le jeu installé est plus ancien, une barre **« Mettre à jour »** apparaît : l'appli web se recharge, l'appli Android télécharge le nouvel APK publié par GitHub (release « latest »). Pour sortir une version : changer `VERSION` (game.js), `CACHE` (sw.js), `app-version` (index.html) et `VERSION_CODE/NAME` (android/build.sh).
+## Développement
 
-## Confort
+HTML, CSS et JavaScript sans dépendance, emballés en appli Android.
 
-- **Tutoriel** interactif en 8 étapes au premier lancement (revoir dans Réglages).
-- **Calibrage** du décalage audio : on tape sur 16 temps, le jeu mesure le retard du son et le compense.
-- **Écran de fin** qui explique la défaite (finte, piège, mauvaise cible…).
-- Volumes séparés, vibrations désactivables, **mode daltonien renforcé** (motifs sur les cases), choix de la piste (« Sync or Die » ou Synthé).
+```bash
+python3 -m http.server 8000   # puis http://localhost:8000
+node tests/login.test.mjs     # tests (Chromium + Playwright)
+```
 
-## Android
+Le site, le jeu et le classement sont servis par un Raspberry Pi : voir [`pi/README.md`](pi/README.md).
+
+<details>
+<summary><b>Compiler pour Android</b></summary>
 
 ```sh
 android/build.sh            # APK  -> dist/redless.apk
@@ -101,11 +140,17 @@ Le wrapper (`android/src/.../MainActivity.java`) fournit le plein écran, le bou
 
 Publication : voir **`PUBLISHING.md`**. Tests sur téléphone : **`TESTS.md`**. Confidentialité : **`PRIVACY.md`**. Fiche du Store : **`store/`**.
 
-## Droits
+</details>
 
-Redless © 2026 MyBlackWhite, tous droits réservés. Les musiques « Sync or Die », « Every Scar A Shield » et « The Velvet Hour » ont été créées par MyBlackWhite avec un outil d'IA générative de Google : aucune réutilisation sans autorisation écrite. Détails dans [`COPYRIGHT.md`](COPYRIGHT.md).
+<details>
+<summary><b>Sortir une version</b></summary>
 
-## Structure
+À chaque déploiement, le site publie `version.json` (tiré de `VERSION` dans `js/game.js`). Si le jeu installé est plus ancien, une barre **« Mettre à jour »** apparaît : l'appli web se recharge, l'appli Android télécharge le nouvel APK publié par GitHub (release « latest »). Pour sortir une version : changer `VERSION` (game.js), `CACHE` (sw.js), `app-version` (index.html) et `VERSION_CODE/NAME` (android/build.sh).
+
+</details>
+
+<details>
+<summary><b>Organisation du code</b></summary>
 
 ```
 index.html                  écrans
@@ -122,3 +167,15 @@ store/                      textes, icône, bannière, captures du Play Store
 
 Réglages de difficulté : objet `MODES` dans `js/config.js`, puis `lifetimeMs()`, `redChance()`, `feintChance()`, `spawnsThisBeat()` dans `js/game.js`.
 Ajouter une musique : une entrée dans `TRACKS` (`js/config.js`) avec son tempo et la position de son premier temps.
+
+</details>
+
+Autres documents : [publication](PUBLISHING.md) · [tests sur téléphone](TESTS.md) · [confidentialité](PRIVACY.md)
+
+## Droits
+
+Redless © 2026 MyBlackWhite, tous droits réservés. Les musiques « Sync or Die », « Every Scar A Shield » et « The Velvet Hour » ont été créées par MyBlackWhite avec un outil d'IA générative de Google : aucune réutilisation sans autorisation écrite. Détails dans [`COPYRIGHT.md`](COPYRIGHT.md). Conditions d'usage : [LICENSE](LICENSE).
+
+---
+
+Fait par **MyBlackWhite** · [Site](https://scalariapp-byte.github.io/) · [Toutes les applis](https://scalariapp-byte.github.io/applis.html)
